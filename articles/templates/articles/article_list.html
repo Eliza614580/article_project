@@ -1,0 +1,76 @@
+﻿{% extends 'articles/base.html' %}
+
+{% block content %}
+
+<div class="hero">
+    <span class="subtitle">ПРОСТРАНСТВО ПУБЛИКАЦИЙ</span>
+
+    <h1>У каждой мысли есть история.</h1>
+
+    <p>
+        Пишите, делитесь идеями и сохраняйте важное.
+    </p>
+</div>
+
+<div class="d-flex justify-content-between
+            align-items-center mb-4">
+
+    <h3>Публикации</h3>
+
+    <span class="text-muted">
+        Всего: {{ articles|length }}
+    </span>
+
+</div>
+
+<div class="row g-4">
+
+    {% for article in articles %}
+
+    <div class="col-12 col-md-6">
+
+        <div class="article-card">
+
+            <div class="article-date">
+                {{ article.created_at|date:"d.m.Y H:i" }}
+            </div>
+
+            <h4>{{ article.title }}</h4>
+
+            <p class="article-text">
+                {{ article.content|linebreaksbr }}
+            </p>
+
+            <a href="{% url 'article_edit' article.pk %}"
+               class="btn btn-outline-inkly">
+                Редактировать
+            </a>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="col-12">
+        <div class="article-card text-center">
+
+            <h4>Здесь пока пусто</h4>
+
+            <p class="text-muted">
+                Создайте свою первую публикацию.
+            </p>
+
+            <a href="{% url 'article_create' %}"
+               class="btn btn-inkly">
+                Написать публикацию
+            </a>
+
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

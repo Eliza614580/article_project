@@ -1,0 +1,44 @@
+﻿{% extends 'articles/base.html' %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <a href="{% url 'article_list' %}"
+       class="back-link">
+        ← Все публикации
+    </a>
+
+    <h2 class="mt-4 mb-2">
+        Новая публикация
+    </h2>
+
+    <p class="text-muted mb-4">
+        Поделитесь своими мыслями.
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="d-flex flex-wrap gap-3 mt-4">
+
+            <button type="submit"
+                    class="btn btn-inkly">
+                Опубликовать
+            </button>
+
+            <a href="{% url 'article_list' %}"
+               class="btn btn-outline-inkly">
+                Отмена
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
